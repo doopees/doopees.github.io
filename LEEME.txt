@@ -1,0 +1,11 @@
+Web personal de Joan Conza
+Hugo 0.146 o posterior. Tema propio sin dependencias de Go ni Node.
+Desde esta carpeta, con Hugo instalado, ejecuta hugo server -D para ver también los borradores.
+Para una nota nueva ejecuta hugo new content notes/mi-nota.md
+Edita content/notes/mi-nota.md y cambia draft a false cuando esté lista.
+Usa $...$ para fórmulas en línea y $$ en líneas separadas para bloques.
+KaTeX y sus fuentes se incluyen localmente. Las notas con math = false no lo cargan.
+La portada se edita en layouts/home.html. El estilo está en static/style.css.
+Antes de compilar para un dominio real sustituye baseURL en hugo.toml.
+hugo --minify genera public/ sin enviar archivos.
+La carpeta hermana Vista-Hugo es una copia de referencia estática independiente del generador.

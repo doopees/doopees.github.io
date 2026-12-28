@@ -1,0 +1,10 @@
+baseURL = 'https://doopees.github.io/'
+locale = 'en'
+title = 'Joan Conza Mondragón'
+timeZone = 'America/Lima'
+disableKinds = ['taxonomy', 'term']
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$','$$'], ['\[','\]']]
+inline = [['$','$'], ['\(','\)']]

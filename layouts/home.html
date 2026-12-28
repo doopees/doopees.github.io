@@ -1,0 +1,69 @@
+{{ define "main" }}
+<header>
+<div>
+<h1>Joan Conza Mondragón</h1>
+<p class="subtitle">Mathematics and scientific computing</p>
+<nav class="links" aria-label="Contact and curriculum vitae">
+
+<a href="mailto:j.conza@pucp.pe">j.conza@pucp.pe</a>
+<a href="{{ "Joan_Conza_CV_Academic.pdf" | relURL }}">CV (PDF)</a>
+<a href="https://github.com/doopees">GitHub</a>
+<a href="https://www.linkedin.com/in/joan-conza/">LinkedIn</a>
+</nav>
+</div>
+<img class="portrait" src="{{ "joan-conza.jpg" | relURL }}" width="788" height="800" alt="Joan Conza Mondragón">
+</header>
+<nav class="contents" aria-label="On this site">
+<a href="#research">Research</a><a href="#writings">Writings</a><a href="#software">Software</a><a class="journal" href="{{ "notes/" | relURL }}">Notes →</a>
+</nav>
+<p class="intro">I’m a master’s student in mathematics at the <a href="https://www.pucp.edu.pe/">Pontificia Universidad Católica del Perú</a> (PUCP) in Lima, Peru. My research interests are analytic number theory, Fourier analysis and complex analysis. I also develop algorithms for scientific computing.</p>
+<section id="research">
+<h2>Research</h2>
+<div>
+<p>Under the supervision of <a href="https://sites.google.com/view/andreschirre/home">Andrés Chirre</a>, I study weighted sums of the von Mangoldt function. My master’s research uses one-sided Fourier approximations from <a href="https://arxiv.org/abs/2512.15709">Chirre and Helfgott</a> to obtain upper and lower bounds for Chebyshev’s function <i>ψ</i>(<i>x</i>) in terms of integrals over a finite vertical segment.</p>
+</div>
+</section>
+<section id="writings">
+<h2>Selected writings</h2>
+<div class="bibliography">
+<article><time>2026</time><div><a href="https://github.com/doopees/gensmax/releases/download/v1.0.1/GenSMax.pdf">GenSMax: General-Stride Maximum Filtering for Overlapping Max Pooling</a>
+<p class="meta">Author manuscript · Not peer-reviewed</p></div></article>
+<article><time>2021</time><div><a href="https://github.com/doopees/gensmax/releases/download/v1.0.1/Undergraduate_Thesis_2021.pdf">Max Pooling Acceleration with Optimal Vicinity on GPUs</a>
+<p class="meta">Undergraduate thesis · PUCP</p></div></article>
+<article><time>2021</time><div><a lang="es" href="https://www.igp.gob.pe/convocatorias/practicas-preprofesionales/resources/pdf/2021/2021_joan_conza.pdf">JARS 1 y 2: Implementación y simulación de filtros digitales en FPGA</a>
+<p class="meta">Technical report · Jicamarca Radio Observatory · In Spanish</p></div></article>
+</div>
+</section>
+<section id="software">
+<h2>Software</h2>
+<div>
+<article><h3><a href="https://github.com/doopees/gensmax">GenSMax</a></h3>
+<p>Parallel maximum filtering in C and CUDA. The algorithm reuses partial maxima across overlapping windows and processes groups of windows independently.</p></article>
+<article><h3><a href="https://github.com/doopees/SommerfeldCZT.jl">SommerfeldCZT.jl</a></h3>
+<p>A Julia package for evaluating oscillatory integrals in electromagnetics and radar using the adaptive chirp-Z method of <a href="https://doi.org/10.1109/8.121603">Li, Liu and Franke</a>.</p></article>
+<article><h3><a href="https://github.com/doopees/raytracer">Parallel ray tracer</a></h3>
+<p>I extended the C++ renderer from <cite>Ray Tracing in One Weekend</cite> with tile-based parallelism, bounding volume hierarchies and emissive materials.</p></article>
+</div>
+</section>
+<section>
+<h2>Education</h2>
+<div class="degrees">
+<p>M.Sc. in Mathematics, PUCP <span class="meta">2025–present</span></p>
+<p>B.Sc. in Electronic Engineering, PUCP <span class="meta">Awarded 2022</span></p>
+</div>
+</section>
+<section>
+<h2>Teaching</h2>
+<p>In 2026, I co-led problem sessions at PUCP in differential, integral, multivariable and applied calculus, as well as matrix algebra and analytic geometry. I previously assisted with basic and digital electronics labs.</p>
+</section>
+<section>
+<h2>Engineering</h2>
+<p>At the <a href="https://www.igp.gob.pe/observatorios/radio-observatorio-jicamarca/">Jicamarca Radio Observatory</a>, I maintained Fabry–Pérot interferometers and all-sky cameras and automated the processing of atmospheric observations. At <a href="https://www.senamhi.gob.pe/">SENAMHI</a>, Peru’s national meteorological and hydrological service, I calibrated solar radiation sensors and automated uncertainty calculations.</p>
+</section>
+<section id="notes">
+<div class="notes-head"><h2>Recent notes</h2><a href="{{ "notes/" | relURL }}">View all notes →</a></div>
+{{ range first 3 (where site.RegularPages "Section" "notes").ByDate.Reverse }}
+<div class="entry"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ partial "meta.html" . }}<p>{{ .Description }}</p></div>
+{{ end }}
+</section>
+{{ end }}
