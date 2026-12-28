@@ -2,6 +2,7 @@
 title = "GenSMax and the cost of overlapping windows"
 topic = "Parallel algorithms"
 description = "How two scans and a shared maximum reduce the cost of filtering four windows from 56 comparisons to 28."
+repository = "https://github.com/doopees/gensmax"
 date = "2026-12-26T12:00:00-05:00"
 math = true
 draft = false

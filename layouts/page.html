@@ -1,4 +1,14 @@
 {{ define "main" }}
-<article>{{ partial "meta.html" . }}<h1>{{ .Title }}</h1>
-{{ .Content }}</article>
+<article>
+    {{ partial "meta.html" . }}
+    <h1>{{ .Title }}</h1>
+
+    {{ with .Params.repository }}
+    <div class="repository">
+        {{ partial "link.html" (dict "url" . "title" "Source code on GitHub ↗") }}
+    </div>
+    {{ end }}
+
+    {{ .Content }}
+</article>
 {{ end }}

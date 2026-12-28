@@ -1,124 +1,94 @@
 {{ define "main" }}
 <header>
     <div>
-        <h1>Joan Conza Mondragón</h1>
-        <p class="subtitle">Mathematics and scientific computing</p>
-        <nav class="links" aria-label="Contact and curriculum vitae">
-
-            <a href="mailto:j.conza@pucp.pe">j.conza@pucp.pe</a>
-            <a href="{{ " Joan_Conza_CV_Academic.pdf" | relURL }}">Academic CV</a>
-            {{ if fileExists "static/Joan_Conza_CV_Professional.pdf" }}
-            <a href="{{ " Joan_Conza_CV_Professional.pdf" | relURL }}">Professional CV</a>
-            {{ end }}
-            <a href="https://github.com/doopees" target="_blank" rel="noopener">GitHub<span class="visually-hidden"
-                    lang="en"> (opens in a new tab)</span></a>
-            <a href="https://www.linkedin.com/in/joan-conza/" target="_blank" rel="noopener">LinkedIn<span
-                    class="visually-hidden" lang="en"> (opens in a new tab)</span></a>
+        <h1>{{ site.Title }}</h1>
+        <p class="subtitle">{{ .Title }}</p>
+        <nav class="links" aria-label="Contact">
+            {{ with .Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+            {{ with .Params.github }}{{ partial "link.html" (dict "url" . "title" "GitHub") }}{{ end }}
+            {{ with .Params.linkedin }}{{ partial "link.html" (dict "url" . "title" "LinkedIn") }}{{ end }}
         </nav>
     </div>
-    <!-- <img class="portrait" src="{{ "joan-conza.jpg" | relURL }}" width="788" height="800" alt="Joan Conza Mondragón"> -->
+    {{ if .Params.showPhoto }}
+    <img class="portrait" src="{{ relURL `joan-conza.jpg` }}" width="788" height="800" alt="{{ site.Title }}">
+    {{ end }}
 </header>
+{{ $notes := site.GetPage "/notes" }}
 <nav class="contents" aria-label="On this site">
-    <a href="#research">Research</a><a href="#writings">Writings</a><a href="#software">Software</a><a class="journal"
-        href="{{ " notes/" | relURL }}">Notes →</a>
+    <a href="#research">Research</a>
+    <a href="#writings">Writings</a>
+    <a href="#software">Software</a>
+    <a class="journal" href="{{ $notes.RelPermalink }}">Notes →</a>
 </nav>
-<p class="intro">I’m a master’s student in mathematics at the <a href="https://www.pucp.edu.pe/" target="_blank"
-        rel="noopener">Pontificia Universidad Católica del Perú<span class="visually-hidden" lang="en"> (opens in a new
-            tab)</span></a> (PUCP) in Lima, Peru. My research interests are analytic number theory, Fourier analysis and
-    complex analysis. I also develop algorithms for scientific computing.</p>
-<section id="research">
-    <h2>Research</h2>
-    <div>
-        <p>Under the supervision of <a href="https://sites.google.com/view/andreschirre/home" target="_blank"
-                rel="noopener">Andrés Chirre<span class="visually-hidden" lang="en"> (opens in a new tab)</span></a>, I
-            study weighted sums of the von Mangoldt function. My master’s research uses one-sided Fourier approximations
-            from <a href="https://arxiv.org/abs/2512.15709" target="_blank" rel="noopener">Chirre and Helfgott<span
-                    class="visually-hidden" lang="en"> (opens in a new tab)</span></a> to obtain upper and lower bounds
-            for Chebyshev’s function <i>ψ</i>(<i>x</i>) in terms of integrals over a finite vertical segment.</p>
+<div class="intro">
+    {{ .Content }}
+    <div class="cv-links">
+        <a href="{{ relURL `Joan_Conza_CV_Academic.pdf` }}">Academic CV</a>
+        {{ if fileExists "static/Joan_Conza_CV_Professional.pdf" }}
+        <span>·</span>
+        <a href="{{ relURL `Joan_Conza_CV_Professional.pdf` }}">Professional CV</a>
+        {{ end }}
     </div>
+</div>
+{{ with site.GetPage "/research" }}
+<section id="research">
+    <h2>{{ .Title }}</h2>
+    <div>{{ .Content }}</div>
 </section>
+{{ end }}
 <section id="writings">
-    <h2>Selected writings</h2>
+    <h2>Writings</h2>
     <div class="bibliography">
-        <article><time>2026</time>
-            <div><a href="https://github.com/doopees/gensmax/releases/download/v1.0.1/GenSMax.pdf" target="_blank"
-                    rel="noopener">GenSMax: General-Stride Maximum Filtering for Overlapping Max Pooling<span
-                        class="visually-hidden" lang="en"> (opens in a new tab)</span></a>
-                <p class="meta">Author manuscript · Not peer-reviewed</p>
+        {{ range hugo.Data.writings }}
+        <article>
+            <time>{{ .year }}</time>
+            <div>
+                {{ partial "link.html" . }}
+                <p class="meta">{{ $.RenderString .description }}</p>
             </div>
         </article>
-        <article><time>2021</time>
-            <div><a href="https://github.com/doopees/gensmax/releases/download/v1.0.1/Undergraduate_Thesis_2021.pdf"
-                    target="_blank" rel="noopener">Max Pooling Acceleration with Optimal Vicinity on GPUs<span
-                        class="visually-hidden" lang="en"> (opens in a new tab)</span></a>
-                <p class="meta">Undergraduate thesis · PUCP</p>
-            </div>
-        </article>
-        <article><time>2021</time>
-            <div><a lang="es"
-                    href="https://www.igp.gob.pe/convocatorias/practicas-preprofesionales/resources/pdf/2021/2021_joan_conza.pdf"
-                    target="_blank" rel="noopener">JARS 1 y 2: Implementación y simulación de filtros digitales en
-                    FPGA<span class="visually-hidden" lang="en"> (opens in a new tab)</span></a>
-                <p class="meta">Technical report · Jicamarca Radio Observatory · In Spanish</p>
-            </div>
-        </article>
+        {{ end }}
     </div>
 </section>
 <section id="software">
     <h2>Software</h2>
     <div>
+        {{ range hugo.Data.software }}
         <article>
-            <h3><a href="https://github.com/doopees/gensmax" target="_blank" rel="noopener">GenSMax<span
-                        class="visually-hidden" lang="en"> (opens in a new tab)</span></a></h3>
-            <p>Parallel maximum filtering in C and CUDA. The algorithm reuses partial maxima across overlapping windows
-                and processes groups of windows independently.</p>
+            <h3>{{ partial "link.html" . }}</h3>
+            <p>{{ $.RenderString .description }}</p>
         </article>
-        <article>
-            <h3><a href="https://github.com/doopees/SommerfeldCZT.jl" target="_blank"
-                    rel="noopener">SommerfeldCZT.jl<span class="visually-hidden" lang="en"> (opens in a new
-                        tab)</span></a></h3>
-            <p>A Julia package for evaluating oscillatory integrals in electromagnetics and radar using the adaptive
-                chirp-Z method of <a href="https://doi.org/10.1109/8.121603" target="_blank" rel="noopener">Li, Liu and
-                    Franke<span class="visually-hidden" lang="en"> (opens in a new tab)</span></a>.</p>
-        </article>
-        <article>
-            <h3><a href="https://github.com/doopees/raytracer" target="_blank" rel="noopener">Parallel ray tracer<span
-                        class="visually-hidden" lang="en"> (opens in a new tab)</span></a></h3>
-            <p>I extended the C++ renderer from <cite>Ray Tracing in One Weekend</cite> with tile-based parallelism,
-                bounding volume hierarchies and emissive materials.</p>
-        </article>
+        {{ end }}
     </div>
 </section>
 <section>
     <h2>Education</h2>
     <div class="degrees">
-        <p>M.Sc. in Mathematics, PUCP <span class="meta">2025–present</span></p>
-        <p>B.Sc. in Electronic Engineering, PUCP <span class="meta">Awarded 2022</span></p>
+        {{ range hugo.Data.education }}
+        <div class="degree">
+            <p>{{ .degree }} <span class="meta">{{ .dates }}</span></p>
+            {{ with .distinction }}
+            <div class="meta">{{ . }}</div>
+            {{ end }}
+        </div>
+        {{ end }}
     </div>
 </section>
+{{ range slice "/teaching" "/experience" }}
+{{ with site.GetPage . }}
 <section>
-    <h2>Teaching</h2>
-    <p>In 2026, I co-led problem sessions at PUCP in differential, integral, multivariable and applied calculus, as well
-        as matrix algebra and analytic geometry. I previously assisted with basic and digital electronics labs.</p>
+    <h2>{{ .Title }}</h2>
+    <div>{{ .Content }}</div>
 </section>
-<section>
-    <h2>Engineering</h2>
-    <p>At the <a href="https://www.igp.gob.pe/observatorios/radio-observatorio-jicamarca/" target="_blank"
-            rel="noopener">Jicamarca Radio Observatory<span class="visually-hidden" lang="en"> (opens in a new
-                tab)</span></a>, I maintained Fabry–Pérot interferometers and all-sky cameras and automated the
-        processing of atmospheric observations. At <a href="https://www.senamhi.gob.pe/" target="_blank"
-            rel="noopener">SENAMHI<span class="visually-hidden" lang="en"> (opens in a new tab)</span></a>, Peru’s
-        national meteorological and hydrological service, I calibrated solar radiation sensors and automated uncertainty
-        calculations.</p>
-</section>
+{{ end }}
+{{ end }}
 <section id="notes">
     <div class="notes-head">
-        <h2>Recent notes</h2><a href="{{ " notes/" | relURL }}">View all notes →</a>
+        <h2>Recent notes</h2>
+        <a href="{{ $notes.RelPermalink }}">View all notes →</a>
     </div>
-    {{ range first 3 (where site.RegularPages "Section" "notes").ByDate.Reverse }}
-    <div class="entry">
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ partial "meta.html" . }}<p>{{ .Description }}</p>
-    </div>
+    {{ range first 3 $notes.RegularPages.ByDate.Reverse }}
+    {{ partial "note-entry.html" . }}
     {{ end }}
 </section>
 {{ end }}

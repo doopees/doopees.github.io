@@ -1,0 +1,15 @@
+- year: 2026
+  title: "GenSMax: General-Stride Maximum Filtering for Overlapping Max Pooling"
+  url: https://github.com/doopees/gensmax/releases/download/v1.0.1/GenSMax.pdf
+  description: Author manuscript · Not peer-reviewed
+
+- year: 2021
+  title: Max Pooling Acceleration with Optimal Vicinity on GPUs
+  url: https://github.com/doopees/gensmax/releases/download/v1.0.1/Undergraduate_Thesis_2021.pdf
+  description: Undergraduate thesis · PUCP
+
+- year: 2021
+  title: "JARS 1 y 2: Implementación y simulación de filtros digitales en FPGA"
+  lang: es
+  url: https://www.igp.gob.pe/convocatorias/practicas-preprofesionales/resources/pdf/2021/2021_joan_conza.pdf
+  description: Technical report · Jicamarca Radio Observatory · In Spanish

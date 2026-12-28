@@ -1,7 +1,9 @@
 {{ define "main" }}
-<div class="archive"><h1>{{ .Title }}</h1>{{ .Content }}
-{{ range .RegularPages.ByDate.Reverse }}
-<div class="entry"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-{{ partial "meta.html" . }}<p>{{ .Description }}</p></div>
+<div class="archive">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ range .RegularPages.ByDate.Reverse }}
+    {{ partial "note-entry.html" . }}
+    {{ end }}
+</div>
 {{ end }}
-</div>{{ end }}

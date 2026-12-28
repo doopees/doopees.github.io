@@ -1,0 +1,4 @@
+{{- $url := urls.Parse .url -}}
+{{- $siteURL := urls.Parse site.BaseURL -}}
+{{- $external := and $url.Hostname (in (slice "" "http" "https") $url.Scheme) (ne $url.Hostname $siteURL.Hostname) -}}
+<a href="{{ .url }}"{{ with .lang }} lang="{{ . }}"{{ end }}{{ with .tooltip }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .title }}{{ if $external }}<span class="visually-hidden" lang="en"> (opens in a new tab)</span>{{ end }}</a>

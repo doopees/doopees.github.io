@@ -2,6 +2,7 @@
 title = "SommerfeldCZT.jl and a grid of 100,000 integrals"
 topic = "Numerical analysis"
 description = "How equally spaced evaluation points turn a family of oscillatory integrals into a convolution, and what a timing comparison can tell us."
+repository = "https://github.com/doopees/SommerfeldCZT.jl"
 date = "2026-12-26T12:00:00-05:00"
 math = true
 draft = false

@@ -1,0 +1,11 @@
+- title: GenSMax
+  url: /notes/gensmax/
+  description: >-
+    Parallel maximum filtering in C and CUDA. The algorithm reuses partial maxima
+    across overlapping windows and processes groups of windows independently.
+
+- title: SommerfeldCZT.jl
+  url: /notes/sommerfeld-czt/
+  description: >-
+    A Julia package for evaluating oscillatory integrals in electromagnetics and radar
+    using the adaptive chirp-Z method of [Li, Liu and Franke](https://doi.org/10.1109/8.121603).
