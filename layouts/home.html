@@ -6,7 +6,10 @@
 <nav class="links" aria-label="Contact and curriculum vitae">
 
 <a href="mailto:j.conza@pucp.pe">j.conza@pucp.pe</a>
-<a href="{{ "Joan_Conza_CV_Academic.pdf" | relURL }}">CV (PDF)</a>
+<a href="{{ "Joan_Conza_CV_Academic.pdf" | relURL }}">Academic CV</a>
+{{ if fileExists "static/Joan_Conza_CV_Professional.pdf" }}
+<a href="{{ "Joan_Conza_CV_Professional.pdf" | relURL }}">Professional CV</a>
+{{ end }}
 <a href="https://github.com/doopees" target="_blank" rel="noopener">GitHub<span class="visually-hidden" lang="en"> (opens in a new tab)</span></a>
 <a href="https://www.linkedin.com/in/joan-conza/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden" lang="en"> (opens in a new tab)</span></a>
 </nav>
