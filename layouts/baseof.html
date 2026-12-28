@@ -2,8 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ .Title }} · {{ site.Title }}</title>
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
 <meta name="description" content="{{ .Description }}">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" type="image/x-icon">
 <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
 {{ if .Params.math }}{{ partial "math.html" . }}{{ end }}
